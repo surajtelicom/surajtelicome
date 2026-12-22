@@ -1,0 +1,9 @@
+{
+  "name": "fashion-shopping-store",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@netlify/blobs": "latest"
+  },
+  "type": "module"
+}

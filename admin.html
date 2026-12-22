@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Store Admin</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+body{background:#f4f4f5}.adm{max-width:1080px;margin:0 auto;padding:20px 14px 90px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 16px}
+.prow{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:#fff}
+.prow .top{display:flex;gap:10px;align-items:center}
+.prow .thumb2{width:52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:28px;flex:none}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+.savebar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:13px 16px;display:flex;gap:12px;justify-content:center;align-items:center;z-index:50}
+.order{border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:12px}
+.err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:13px 15px;font-size:14px;margin-top:12px}
+.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:12px;padding:13px 15px;font-size:14px;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="adm">
+  <div class="row"><h1>🔐 Store Admin</h1><a class="btn ghost" href="index.html">View Store</a></div>
+  <div id="loginBox" class="panel" style="max-width:440px;margin:40px auto">
+    <h2>Admin Login</h2>
+    <p class="small">Enter your admin password to manage products, UPI settings and orders.</p>
+    <label class="f">Admin Password</label>
+    <input class="f" id="password" type="password" placeholder="Your admin password" autocomplete="current-password">
+    <button class="btn" id="loginBtn" style="width:100%;margin-top:16px">Login</button>
+    <div id="loginMsg"></div>
+    <p class="small" style="margin-top:14px">First time? Set <b>ADMIN_PASSWORD</b> in Netlify → Site configuration → Environment variables, then redeploy. Full steps are in README.md.</p>
+  </div>
+  <div id="dash" hidden>
+    <div class="tabs">
+      <button class="chip on" data-tab="products">📦 Products</button>
+      <button class="chip" data-tab="settings">⚙️ Store &amp; UPI Settings</button>
+      <button class="chip" data-tab="orders">🧾 Orders</button>
+      <button class="chip" id="logoutBtn">Logout</button>
+    </div>
+    <div id="msg"></div>
+    <section id="tab-products">
+      <div class="panel"><div class="row"><h2>Products (<span id="pCount">0</span>)</h2>
+      <button class="btn dark" id="addProduct">+ Add Product</button></div>
+      <p class="small">Edit anything, then press <b>Save All Changes</b> at the bottom. Changes go live for all customers. Paste an image link in “Image URL” to show a real photo instead of the emoji.</p>
+      <input class="f" id="pSearch" placeholder="Search product to edit..." style="margin-top:12px"></div>
+      <div id="productList"></div>
+    </section>
+    <section id="tab-settings" hidden><div class="panel">
+      <h2>Store &amp; UPI Settings</h2>
+      <div class="grid2" id="settingsForm"></div>
+      <div class="qrbox"><h3 style="margin-top:16px">Test Your UPI QR (₹1)</h3>
+      <p class="small">Scan this with your UPI app to check the UPI ID is correct. Do not pay unless you want to test.</p>
+      <div class="qr" id="testQr"></div><div class="upi-id" id="testUpi">No UPI ID entered yet</div></div>
+    </div></section>
+    <section id="tab-orders" hidden><div class="panel">
+      <div class="row"><h2>Orders</h2><button class="btn ghost" id="refreshOrders">↻ Refresh</button></div>
+      <p class="small">“Payment claimed” means the customer tapped “I Have Paid”. Always verify the money in your UPI app / bank before dispatching.</p>
+      <div id="orderList"></div>
+    </div></section>
+  </div>
+</div>
+<div class="savebar" id="savebar" hidden>
+  <span class="small" id="saveHint">Unsaved changes stay only on this screen.</span>
+  <button class="btn" id="saveBtn">💾 Save All Changes</button>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="assets/default-data.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

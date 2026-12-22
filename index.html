@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample Store by Zeksbat — Online Shopping</title>
+<meta name="description" content="Shop the latest fashion for men, women and kids. Payment on the website, order details on WhatsApp.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="announce" id="announce">Free delivery on orders above ₹999</div>
+<header class="header">
+  <div class="wrap header-in">
+    <a class="logo" href="#" id="logo">StyleKart<span>.</span></a>
+    <div class="search"><input id="search" type="search" placeholder="Search shirts, dresses, shoes..."></div>
+    <button class="cart-btn" id="cartBtn">🛒 Cart <b id="cartCount">0</b></button>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-kicker">New Season Collection</p>
+    <h1 id="heroTitle">Style that speaks<br>before you do.</h1>
+    <p id="heroTag">New season styles for men, women and kids</p>
+    <a class="btn light" href="#shop">Shop Now ↓</a>
+    <div class="hero-stats">
+      <span>🚚 Fast Delivery</span><span>💳 Secure Online Payment</span><span>↩️ Easy Exchange</span>
+    </div>
+  </div>
+</section>
+<main class="wrap" id="shop">
+  <div class="toolbar">
+    <div class="chips" id="chips"></div>
+    <select id="sort" aria-label="Sort products">
+      <option value="featured">Sort: Featured</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+      <option value="discount">Discount: High to Low</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No products found. Try a different search.</p>
+</main>
+<section class="wrap perks">
+  <div><h3>🚚 Fast Delivery</h3><p>Orders are packed and shipped quickly to your doorstep.</p></div>
+  <div><h3>💳 Pay on Website</h3><p>Payment website par hi hoga. Order ke baad saari details store ke WhatsApp number par aa jayengi, wahi se order complete hoga.</p></div>
+  <div><h3>✅ Quality Checked</h3><p>Every product is checked before dispatch.</p></div>
+</section>
+<footer class="footer">
+  <div class="wrap">
+    <b id="footName">Sample Store by Zeksbat</b>
+    <p id="footContact">Thank you for shopping with us.</p>
+    <p class="muted">© <span id="year"></span> <span id="footName2">Sample Store by Zeksbat</span>. All rights reserved.</p>
+  </div>
+</footer>
+<!-- Product modal -->
+<div class="overlay" id="productModal" hidden>
+  <div class="modal">
+    <button class="x" data-close>✕</button>
+    <div id="productDetail"></div>
+  </div>
+</div>
+<!-- Cart drawer -->
+<div class="overlay" id="cartOverlay" hidden>
+  <aside class="drawer">
+    <div class="drawer-head"><h2>Your Cart</h2><button class="x" data-close>✕</button></div>
+    <div id="cartItems"></div>
+    <div id="cartFoot"></div>
+  </aside>
+</div>
+<!-- Checkout -->
+<div class="overlay" id="checkoutModal" hidden>
+  <div class="modal">
+    <button class="x" data-close>✕</button>
+    <div id="checkoutBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="assets/default-data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
