@@ -82,5 +82,6 @@ Netlify Blobs, not in the code).
 - Do not share the `/admin.html` link with customers.
 - The 40 starter products are samples — replace names, prices and photos
   with your real products before sharing the store link.
-- If you change code files later, push to GitHub and Netlify redeploys
+- If you change code files later, push to Git
+- Hub and Netlify redeploys
   automatically. Your saved products, settings and orders are not lost.
